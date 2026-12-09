@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blush & Bloom | Maquillaje</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#fff9fa;color:#49343d}
+header{background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0001}
+.logo{font: bold 29px Georgia;color:#c85f7b}
+.logo span{color:#49343d}
+nav a{margin:0 12px;text-decoration:none;color:#49343d}
+button{cursor:pointer;border:0}
+.cart-button,.main-button{background:#c85f7b;color:white;padding:12px 20px;border-radius:25px}
+.hero{padding:65px 8%;background:linear-gradient(120deg,#f5dce5,#fff0ed);display:flex;align-items:center;justify-content:space-between;gap:25px}
+.hero h1{font: bold 52px Georgia;color:#573443;margin:15px 0}
+.hero p{line-height:1.7;margin-bottom:20px;max-width:470px}
+.hero img{width:40%;height:280px;object-fit:cover;border-radius:25px}
+main{padding:45px 6%}
+h2{font: bold 32px Georgia;margin-bottom:10px}
+.subtitle{color:#927c84;margin-bottom:25px}
+.filters{display:flex;gap:10px;margin:25px 0;flex-wrap:wrap}
+input,select{padding:13px;border:1px solid #edcbd6;border-radius:10px;background:white}
+#search{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:white;border:1px solid #f1dce3;border-radius:16px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 25px #0001}
+.card img{width:100%;height:210px;object-fit:cover;background:#f8e8ed}
+.info{padding:16px}
+.category{font-size:11px;color:#c85f7b;font-weight:bold;text-transform:uppercase}
+.info h3{margin:8px 0}
+.info p{font-size:13px;color:#927c84;min-height:38px;line-height:1.4}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:5px}
+.price{font-weight:bold;font-size:18px}
+.add{background:#f7e3e9;color:#ad4e6a;padding:10px 12px;border-radius:20px;font-weight:bold}
+.add:hover{background:#edcbd6}
+.about{background:#f8e8ed;text-align:center;padding:45px 20px;margin-top:30px}
+footer{background:#49343d;color:white;text-align:center;padding:25px}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:20}
+.overlay.open{display:block}
+.drawer{background:white;width:min(420px,100%);height:100%;margin-left:auto;padding:25px;overflow:auto}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:15px}
+.close{background:#f7e3e9;border-radius:50%;width:35px;height:35px;font-size:22px}
+.cart-item{display:flex;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid #eee}
+.cart-item img{width:65px;height:65px;object-fit:cover;border-radius:10px}
+.cart-details{flex:1}
+.cart-details small{display:block;color:#927c84;margin:5px 0}
+.qty{display:flex;gap:10px;align-items:center;margin-top:7px}
+.qty button{background:#f7e3e9;width:25px;height:25px;border-radius:6px}
+.remove{background:none;color:#c85f7b;margin-top:5px}
+.total{display:flex;justify-content:space-between;font-weight:bold;font-size:21px;margin:25px 0}
+.finish{width:100%;padding:15px;background:#c85f7b;color:white;border-radius:25px}
+.notice{font-size:12px;color:#927c84;text-align:center;margin-top:15px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:30;place-items:center;padding:20px}
+.modal.open{display:grid}
+.modal-content{background:white;padding:30px;border-radius:20px;text-align:center;max-width:400px}
+.modal-content button{margin-top:20px}
+.empty{text-align:center;padding:30px;grid-column:1/-1}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+ nav{display:none}
+ .hero{flex-direction:column}
+ .hero h1{font-size:39px}
+ .hero img{width:100%;height:210px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .card img{height:145px}
+ .info{padding:11px}
+ .price-row{flex-wrap:wrap}
+}
+@media(max-width:370px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">Blush <span>& Bloom</span></div>
+ <nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#productos">Productos</a>
+  <a href="#nosotros">Nosotros</a>
+ </nav>
+ <button class="cart-button" onclick="openCart()">
+  🛍️ Carrito (<span id="count">0</span>)
+ </button>
+</header>
+
+<section class="hero" id="inicio">
+ <div>
+  <p style="color:#c85f7b;font-weight:bold">TU BELLEZA, TU ESTILO</p>
+  <h1>Un toque de color lo cambia todo.</h1>
+  <p>Descubre nuestra colección de maquillaje. Encuentra tus productos favoritos y crea un estilo único.</p>
+  <a href="#productos"><button class="main-button">Explorar productos</button></a>
+ </div>
+ <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=85" alt="Colección de maquillaje">
+</section>
+
+<main id="productos">
+ <h2>Nuestros productos</h2>
+ <p class="subtitle">Descubre tus favoritos de belleza 🌸</p>
+
+ <div class="filters">
+  <input id="search" placeholder="Buscar maquillaje..." oninput="render()">
+  <select id="category" onchange="render()">
+   <option value="Todos">Todas las categorías</option>
+   <option>Labios</option>
+   <option>Rostro</option>
+   <option>Ojos</option>
+   <option>Accesorios</option>
+  </select>
+  <select id="sort" onchange="render()">
+   <option value="default">Ordenar por</option>
+   <option value="low">Menor precio</option>
+   <option value="high">Mayor precio</option>
+  </select>
+ </div>
+
+ <div class="grid" id="products"></div>
+</main>
+
+<section class="about" id="nosotros">
+ <h2>Sobre Blush & Bloom</h2>
+ <p>Somos una tienda de maquillaje creada para que encuentres productos que acompañen tu creatividad.</p>
+ <p style="margin-top:10px">¡Resalta tu belleza y expresa tu estilo!</p>
+</section>
+
+<footer>
+ <h3>Blush & Bloom</h3>
+ <p>Tu belleza, tu estilo.</p>
+ <p>© 2026 Todos los derechos reservados.</p>
+ <p>Tienda demostrativa sin pagos en línea.</p>
+</footer>
+
+<div class="overlay" id="overlay" onclick="outsideClose(event)">
+ <div class="drawer">
+  <div class="drawer-head">
+   <h2>Mi carrito</h2>
+   <button class="close" onclick="closeCart()">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="total">
+   <span>Total:</span>
+   <span id="total">$0.00</span>
+  </div>
+  <button class="finish" onclick="finishOrder()">Finalizar pedido</button>
+  <p class="notice">Pedido de demostración. No se realiza ningún cobro.</p>
+ </div>
+</div>
+
+<div class="modal" id="success">
+ <div class="modal-content">
+  <h1>🌸</h1>
+  <h2>¡Pedido registrado!</h2>
+  <p>Tu pedido de demostración se generó correctamente.</p>
+  <p>No se realizó ningún pago.</p>
+  <button class="main-button" onclick="closeSuccess()">Seguir comprando</button>
+ </div>
+</div>
+
+<script>
+const products=[
+ {id:1,name:"Labial Velvet Rose",cat:"Labios",price:189,
+ img:"https://images.unsplash.com/photo-1523634118614-82b2685ee3df?auto=format&fit=crop&w=600&q=80",
+ desc:"Labial con acabado aterciopelado."},
+
+ {id:2,name:"Gloss Crystal Shine",cat:"Labios",price:145,
+ img:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80",
+ desc:"Brillo para labios luminosos."},
+
+ {id:3,name:"Paleta Nude Dreams",cat:"Ojos",price:320,
+ img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80",
+ desc:"Tonos neutros para tus looks."},
+
+ {id:4,name:"Máscara de pestañas",cat:"Ojos",price:210,
+ img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80",
+ desc:"Define y realza tus pestañas."},
+
+ {id:5,name:"Rubor Peach Glow",cat:"Rostro",price:175,
+ img:"https://images.unsplash.com/photo-1583241800698-e8ab01830a07?auto=format&fit=crop&w=600&q=80",
+ desc:"Un toque de color natural."},
+
+ {id:6,name:"Base Natural Skin",cat:"Rostro",price:289,
+ img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80",
+ desc:"Base de maquillaje de acabado natural."},
+
+ {id:7,name:"Iluminador Moonlight",cat:"Rostro",price:230,
+ img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80",
+ desc:"Aporta luminosidad al rostro."},
+
+ {id:8,name:"Brochas Soft Touch",cat:"Accesorios",price:260,
+ img:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80",
+ desc:"Brochas para aplicar y difuminar."},
+
+ {id:9,name:"Delineador Precise",cat:"Ojos",price:135,
+ img:"https://images.unsplash.com/photo-1523634118614-82b2685ee3df?auto=format&fit=crop&w=600&q=80",
+ desc:"Trazo definido para destacar tu mirada."},
+
+ {id:10,name:"Esponja Beauty Blend",cat:"Accesorios",price:95,
+ img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80",
+ desc:"Esponja para productos de rostro."},
+
+ {id:11,name:"Bálsamo Cherry",cat:"Labios",price:110,
+ img:"https://images.unsplash.com/photo-1523634118614-82b2685ee3df?auto=format&fit=crop&w=600&q=80",
+ desc:"Hidratación con toque de color."},
+
+ {id:12,name:"Polvo Compacto",cat:"Rostro",price:199,
+ img:"https://images.unsplash.com/photo-1583241800698-e8ab01830a07?auto=format&fit=crop&w=600&q=80",
+ desc:"Acabado uniforme para tu maquillaje."}
+];
+
+let cart={};
+
+function money(n){
+ return n.toLocaleString("es-MX",{
+  style:"currency",currency:"MXN"
+ });
+}
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const cat=document.getElementById("category").value;
+ const sort=document.getElementById("sort").value;
+
+ let list=products.filter(p=>
+  (cat==="Todos"||p.cat===cat)&&
+  (p.name.toLowerCase().includes(q)||
+   p.desc.toLowerCase().includes(q))
+ );
+
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+
+ document.getElementById("products").innerHTML=
+ list.length?list.map(p=>`
+ <article class="card">
+  <img src="${p.img}"
+   alt="${p.name}"
+   loading="lazy"
+   onerror="this.src='https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80'">
+  <div class="info">
+   <span class="category">${p.cat}</span>
+   <h3>${p.name}</h3>
+   <p>${p.desc}</p>
+   <div class="price-row">
+    <span class="price">${money(p.price)}</span>
+    <button class="add" onclick="add(${p.id})">+ Agregar</button>
+   </div>
+  </div>
+ </article>
+ `).join(""):'<div class="empty">No encontramos productos.</div>';
+}
+
+function add(id){
+ cart[id]=(cart[id]||0)+1;
+ updateCart();
+}
+
+function updateCart(){
+ const entries=Object.entries(cart);
+ document.getElementById("count").textContent=
+ entries.reduce((a,[id,q])=>a+q,0);
+
+ document.getElementById("cartItems").innerHTML=
+ entries.length?entries.map(([id,q])=>{
+  const p=products.find(x=>x.id==id);
+  return `
+   <div class="cart-item">
+    <img src="${p.img}" alt="${p.name}">
+    <div class="cart-details">
+     <strong>${p.name}</strong>
+     <small>${money(p.price)} cada uno</small>
+     <div class="qty">
+      <button onclick="changeQty(${id},-1)">−</button>
+      <span>${q}</span>
+      <button onclick="changeQty(${id},1)">+</button>
+     </div>
+     <button class="remove" onclick="removeItem(${id})">Quitar</button>
+    </div>
+    <strong>${money(p.price*q)}</strong>
+   </div>
+  `;
+ }).join(""):'<div class="empty">Tu carrito está vacío 🌸</div>';
+
+ const total=entries.reduce((sum,[id,q])=>
+  sum+products.find(p=>p.id==id).price*q,0);
+
+ document.getElementById("total").textContent=money(total);
+}
+
+function changeQty(id,n){
+ cart[id]=(cart[id]||0)+n;
+ if(cart[id]<=0)delete cart[id];
+ updateCart();
+}
+
+function removeItem(id){
+ delete cart[id];
+ updateCart();
+}
+
+function openCart(){
+ updateCart();
+ document.getElementById("overlay").classList.add("open");
+}
+
+function closeCart(){
+ document.getElementById("overlay").classList.remove("open");
+}
+
+function outsideClose(e){
+ if(e.target.id==="overlay")closeCart();
+}
+
+function finishOrder(){
+ if(Object.keys(cart).length===0){
+  alert("Agrega productos antes de finalizar.");
+  return;
+ }
+ cart={};
+ closeCart();
+ updateCart();
+ document.getElementById("success").classList.add("open");
+}
+
+function closeSuccess(){
+ document.getElementById("success").classList.remove("open");
+}
+
+render();
+updateCart();
+</script>
+
+</body>
+</html>
